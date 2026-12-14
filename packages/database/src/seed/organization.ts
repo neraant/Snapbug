@@ -13,7 +13,7 @@ export async function seedOrganization(): Promise<OrganizationRow[]> {
       id: "2a8c69a1-1ab1-45a8-8497-eae1e506d9d1",
       name: "Acme",
       reports_retention_days: 90,
-      createdAt: now,
+      createdAt: new Date(now.getTime() - 45 * 24 * 60 * 60 * 1000),
     },
   ];
 

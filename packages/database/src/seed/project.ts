@@ -19,7 +19,7 @@ export async function seedProject(organizations: OrganizationRow[]): Promise<Pro
       slug: "acme-store",
       color: projectColorValues[0],
       organizationId: organization.id,
-      createdAt: daysAgo(30),
+      createdAt: daysAgo(44),
     },
     {
       id: "4a8c69a1-1ab1-45a8-8497-eae1e506d9d2",
@@ -27,7 +27,7 @@ export async function seedProject(organizations: OrganizationRow[]): Promise<Pro
       slug: "acme-marketing",
       color: projectColorValues[4],
       organizationId: organization.id,
-      createdAt: daysAgo(21),
+      createdAt: daysAgo(36),
     },
   ];
 

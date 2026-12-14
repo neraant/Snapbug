@@ -1,5 +1,6 @@
 import { db } from "@workspace/database";
 import { bugReportTable, commentTable } from "@workspace/database/schema";
+import { buildExtraBugReportDrafts } from "@workspace/database/seed/bug-report-extra";
 import type { ProjectRow } from "@workspace/database/seed/project";
 import type { UserRow } from "@workspace/database/seed/user";
 import { BugReportSeverity } from "@workspace/validation/modules/bug-report/consts/bug-report-severity.const";
@@ -298,6 +299,7 @@ export async function seedBugReport(projects: ProjectRow[], users: UserRow[]) {
       updatedAt: daysAgo(4, 10),
       resolvedAt: daysAgo(4, 10),
     }),
+    ...buildExtraBugReportDrafts(users),
   ].filter((bugReport) => projectIds.has(bugReport.projectId));
 
   const bugReportData = assignShortIds(bugReportDrafts, projects);
@@ -314,6 +316,9 @@ export async function seedBugReport(projects: ProjectRow[], users: UserRow[]) {
         target: bugReportTable.id,
         set: {
           shortId: bugReport.shortId,
+          assignedTo: bugReport.assignedTo ?? null,
+          createdAt: bugReport.createdAt,
+          resolvedAt: bugReport.resolvedAt ?? null,
           status: bugReport.status,
           severity: bugReport.severity,
           title: bugReport.title,
@@ -358,5 +363,5 @@ function daysAgo(days: number, hour: number): Date {
   const date = new Date();
   date.setUTCDate(date.getUTCDate() - days);
   date.setUTCHours(hour, 0, 0, 0);
-  return date;
+  return date.getTime() > Date.now() ? new Date(Date.now() - 10 * 60 * 1000) : date;
 }
