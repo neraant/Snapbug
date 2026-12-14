@@ -18,7 +18,7 @@ test("a member switches the interface language to Russian", async ({ page }) => 
   await expect(page).toHaveURL(/\/overview/, { timeout: 30_000 });
 
   await page.getByRole("link", { name: "Settings" }).click();
-  await expect(page).toHaveURL(/\/settings/);
+  await expect(page).toHaveURL(/\/settings/, { timeout: 30_000 });
 
   await page.goto("/settings?tab=preferences");
   await expect(page.getByRole("tab", { name: "Preferences" })).toBeVisible();

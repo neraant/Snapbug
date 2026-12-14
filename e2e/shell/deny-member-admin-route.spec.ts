@@ -21,5 +21,5 @@ test("a member who opens an admin URL does not see admin data", async ({ page })
   await expect(page.getByText("Only admins can change these settings.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Save" })).toHaveCount(0);
   await expect(page.getByRole("textbox", { name: "Name" })).toHaveCount(0);
-  await expect(page.getByText("Acme", { exact: true })).toBeVisible();
+  await expect(page.getByRole("main").getByText("Acme", { exact: true })).toBeVisible();
 });

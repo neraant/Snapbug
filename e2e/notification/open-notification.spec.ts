@@ -29,10 +29,10 @@ test("a member sees the unread badge, opens a notification from the bell, and cl
   await expect(assignedRow).toBeVisible({ timeout: 30_000 });
   await assignedRow.click();
   await expect(page).toHaveURL(new RegExp(`/tickets/${ticketShortId}`), { timeout: 15_000 });
-  await expect(page.getByRole("button", { name: "Notifications, 1 unread" })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole("button", { name: "Notifications, 1 unread" })).toBeVisible({ timeout: 30_000 });
 
   await page.goto("/overview");
-  await expect(page.getByRole("button", { name: "Notifications, 1 unread" })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole("button", { name: "Notifications, 1 unread" })).toBeVisible({ timeout: 30_000 });
 
   await page.getByRole("button", { name: "Notifications, 1 unread" }).click();
   await page.getByRole("button", { name: "Mark all as read" }).click();

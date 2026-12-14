@@ -6,6 +6,8 @@ const projectId = "4a8c69a1-1ab1-45a8-8497-eae1e506d9d1";
 const title = "Checkout map pin is missing";
 const description = "The map pin never appears after I confirm the delivery address.";
 const logMarker = "Snapbug e2e ingest marker";
+// The SDK only records console warnings/errors and failed (status >= 400) requests.
+const failedRequestPath = "/api/e2e-missing-endpoint";
 
 test("a visitor report shows on the dashboard with screenshot, environment, logs, and replay", async ({ page }) => {
   test.setTimeout(120_000);
@@ -27,11 +29,11 @@ test("a visitor report shows on the dashboard with screenshot, environment, logs
     await expect(widget).toBeVisible({ timeout: 1_000 });
   }).toPass({ timeout: 30_000 });
   await page.evaluate((message) => {
-    console.info(message);
+    console.warn(message);
   }, logMarker);
-  await page.evaluate(() => {
-    void fetch("/sign-in", { method: "HEAD" });
-  });
+  await page.evaluate((path) => {
+    void fetch(path, { method: "HEAD" });
+  }, failedRequestPath);
   await widget.getByRole("textbox", { name: /Checkout button fails/i }).fill(title);
   await widget.getByRole("textbox", { name: "What happened?" }).fill(description);
   await expect(page.getByText("Visual capture attached")).toBeVisible({ timeout: 30_000 });
@@ -69,5 +71,5 @@ test("a visitor report shows on the dashboard with screenshot, environment, logs
   await expect(page.getByRole("heading", { name: "Technical diagnostics" })).toBeVisible();
   await expect(page.getByText(logMarker)).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Network" }).click();
-  await expect(page.getByText("/sign-in")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(failedRequestPath)).toBeVisible({ timeout: 30_000 });
 });
